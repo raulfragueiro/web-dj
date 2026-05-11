@@ -16,6 +16,7 @@ export default function EventRequests() {
   const [event, setEvent] = useState(null);
   const [songTitle, setSongTitle] = useState('');
   const [artist, setArtist] = useState('');
+  const [songLink, setSongLink] = useState('');
   const [userName, setUserName] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -46,6 +47,7 @@ export default function EventRequests() {
             event_id: id, 
             song_title: songTitle, 
             artist: artist, 
+            song_link: songLink,
             user_name: userName,
             status: 'pending'
           }
@@ -56,6 +58,7 @@ export default function EventRequests() {
       setSuccess(true);
       setSongTitle('');
       setArtist('');
+      setSongLink('');
       setTimeout(() => setSuccess(false), 5000);
     } catch (err) {
       console.error("Error submitting request:", err);
@@ -128,6 +131,17 @@ export default function EventRequests() {
                 placeholder="Ej. Bad Bunny" 
                 value={artist}
                 onChange={(e) => setArtist(e.target.value)}
+              />
+            </div>
+
+            <div className="input-group">
+              <label className="input-label">🔗 Enlace YouTube/Spotify (Opcional)</label>
+              <input 
+                type="url" 
+                className="input-field" 
+                placeholder="https://..." 
+                value={songLink}
+                onChange={(e) => setSongLink(e.target.value)}
               />
             </div>
 

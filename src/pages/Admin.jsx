@@ -253,6 +253,16 @@ export default function Admin() {
                   <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                     Pedido por: {req.user_name || 'Anónimo'}
                   </p>
+                  {req.song_link && (
+                    <a 
+                      href={req.song_link} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      style={{ fontSize: '0.8rem', color: 'var(--primary)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.25rem', marginTop: '0.25rem' }}
+                    >
+                      🔗 Abrir Enlace
+                    </a>
+                  )}
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                   {req.status !== 'played' && (
